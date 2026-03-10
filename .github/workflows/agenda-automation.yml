@@ -1,0 +1,32 @@
+name: CI Agenda de Tareas
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    env:
+      STUDENT_NAME: "Ricardo" # Paso 4: Personalización
+
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17 # Paso 3: Entorno
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Compilar la aplicación # Paso 3: Tareas técnicas
+        run: |
+          echo "Iniciando compilación para $STUDENT_NAME..."
+          javac *.java
+
+      - name: Ejecutar pruebas unitarias # Paso 3: Pruebas
+        run: |
+          echo "Iniciando pruebas de la agenda de $STUDENT_NAME"
+          java AgendaTest
